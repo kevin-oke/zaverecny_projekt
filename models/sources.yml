@@ -1,0 +1,13 @@
+version: 1
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: suppliers
+      - name: products
+      - name: opening_balances
+      - name: purchase_ol
+      - name: inventory_movements
+      - name: purchase_orders
+      - name: warehouses
