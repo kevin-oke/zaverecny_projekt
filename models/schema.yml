@@ -1,0 +1,174 @@
+version: 1
+
+models:
+  - name: stg_products
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: supplier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_suppliers')
+                field: supplier_id    
+
+
+  - name: stg_suppliers
+    columns:
+      - name: supplier_id
+        data_tests:
+          - unique
+          - not_null
+          
+
+  - name: stg_warehouses
+    columns:
+      - name: warehouse_id
+        data_tests:
+          - unique
+          - not_null   
+
+
+  - name: stg_opening_balances
+    columns:
+      - name: opening_balance_id
+        data_tests:
+          - unique
+          - not_null
+
+
+  - name: stg_inventory_movements
+    columns:
+      - name: movement_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: warehouse_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_warehouses')
+                field: warehouse_id
+
+      - name: purchase_order_line_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_purchase_ol')
+                field: purchase_order_line_id    
+
+
+  - name: stg_purchase_orders
+    columns:
+      - name: purchase_order_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: supplier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_suppliers')
+                field: supplier_id
+
+      - name: warehouse_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_warehouses')
+                field: warehouse_id
+
+
+  
+  - name: stg_purchase_ol
+    columns:
+      - name: purchase_order_line_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: purchase_order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_purchase_orders')
+                field: purchase_order_id
+
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id   
+                 
+
+  - name: fact_inventory_movement
+    columns:
+      - name: movement_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_id
+
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+
+      - name: warehouse_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_warehouse')
+                field: warehouse_id
+
+      - name: movement_type
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movement_type')
+                field: movement_type
+
+      - name: supplier_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_supplier')
+                field: supplier_id
+
+      - name: purchase_order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_purchase_order')
+                field: purchase_order_id              
