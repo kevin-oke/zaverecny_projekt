@@ -171,4 +171,19 @@ models:
           - relationships:
               arguments:
                 to: ref('dim_purchase_order')
-                field: purchase_order_id              
+                field: purchase_order_id  
+
+
+  - name: dim_purchase_order
+    columns:
+      - name: purchase_order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: supplier_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_supplier')
+                field: supplier_id                          

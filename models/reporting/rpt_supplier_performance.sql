@@ -8,7 +8,7 @@ WITH supplier_orders AS (
                 THEN received_at - ordered_at
             END
         ) AS avg_delivery_days
-    FROM {{ ref('stg_purchase_orders') }}
+    FROM {{ ref('dim_purchase_order') }}
     GROUP BY supplier_id
 )
 
